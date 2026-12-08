@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HERizon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <!-- =====================================================
+       HEADER / NAVIGATION  (shown on every page)
+       - Text with data-i="..."  is translated by script.js (English / Tagalog)
+       - Links that start with #  are "pages" handled by the router in script.js
+       ===================================================== -->
+  <header class="nav">
+    <a class="logo" href="#home"><b>HER</b>izon</a>
+
+
+    <nav>
+      <a href="#home"    data-i="home">HOME</a>
+      <a href="#about"   data-i="about">ABOUT</a>
+      <a href="#contact" data-i="contact">CONTACT</a>
+
+
+      <!-- Search button: opens the "Search a field" box below -->
+      <button id="searchBtn" class="icon" aria-label="Search fields">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
+
+
+      <!-- Hamburger button (3 lines): opens the menu with LANGUAGE and the GAMES -->
+      <button id="menuBtn" class="icon" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </nav>
+
+
+    <!-- HAMBURGER MENU: language switch + the three games -->
+    <div class="menu" id="menuPanel" hidden>
+      <div class="menu-row">
+        <span data-i="language">LANGUAGE</span>
+        <div class="langtoggle">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="tl" aria-pressed="false">TL</button>
+        </div>
+      </div>
+
+
+      <p class="menu-h" data-i="games">GAMES</p>
+      <a href="#jigsaw" data-i="gJigsaw">JIGSAW PUZZLE</a>
+      <a href="#story"  data-i="gStory">SHARE YOUR STORY</a>
+      <a href="#buster" data-i="gBuster">BIAS BUSTER</a>
+    </div>
+
+
+    <!-- SEARCH BOX (hidden until the magnifier is pressed) -->
+    <form id="searchForm" hidden>
+      <input id="searchInput" list="fieldList" placeholder="Search a field…" data-i-ph="searchPh" aria-label="Search a field">
+      <datalist id="fieldList"></datalist>
+    </form>
+  </header>
+
+
+  <main>
+
+
+    <!-- =====================================================
+         PAGE 1: START PAGE   (#start  - the first page you see)
+         Pressing START opens the landing page (#home)
+         ===================================================== -->
+    <div id="startView" class="view">
+      <section class="hero grid start" id="start">
+        <h1><b>HER</b>izon</h1>
+        <a class="btn" href="#home" data-i="start">START</a>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         PAGE 2: LANDING PAGE + HOME SECTIONS   (#home)
+         Sections: welcome, her, quotes, myth, creators (About and Contact have their own pages)
+         ===================================================== -->
+    <div id="homeView" class="view" hidden>
+
+
+      <!-- WELCOME (the landing page) -->
+      <section class="hero grid welcome" id="home">
+        <h1 data-i="welcome">WELCOME.</h1>
+        <p class="to"><span data-i="to">to</span> <span class="sel"><b>HER</b>izon</span></p>
+      </section>
+
+
+      <!-- HER IN...  (rotating figures; each field has its own object beside the figure) -->
+      <section class="her" id="her">
+        <h2><span data-i="herA">HER</span> <small data-i="herB">IN...</small></h2>
+        <div class="stagewrap">
+          <button class="arrow l" id="herPrev" aria-label="Previous field"></button>
+          <div class="stage" id="stage"></div>
+          <button class="arrow r" id="herNext" aria-label="Next field"></button>
+        </div>
+        <!-- This is a link: it opens the page of the field shown (#science, #arts, ...) -->
+        <a class="fieldbtn" id="fieldBtn" href="#science">SCIENCE</a>
+        <p class="hint" data-i="hint">Click a field to open its page</p>
+      </section>
+
+
+      <!-- QUOTES -->
+      <section class="quotes" id="quotes">
+        <h2 data-i="quotesT">QUOTE WORTH TO SHARE</h2>
+        <div id="quoteList"></div>
+      </section>
+
+
+      <!-- MYTH VS FACT -->
+      <section class="myth" id="myth">
+        <h2 data-i="mythT">Myth vs. Fact</h2>
+        <div class="stagewrap">
+          <button class="arrow l" id="mythPrev" aria-label="Previous card"></button>
+          <div class="deck" id="deck"></div>
+          <button class="arrow r" id="mythNext" aria-label="Next card"></button>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      </section>
+
+
+<!-- CREATORS -->
+      <section class="creators grid" id="creators">
+        <h2><span data-i="creatorsT">THE CREATORS OF</span> <b>HER</b>izon</h2>
+        <div class="team" id="team"></div>
+
+        <!-- FEEDBACK from visitors (filled by script.js after someone submits the feedback pop-up) -->
+        <div class="fbshow" id="fbShow" hidden>
+          <h3 id="fbShowT"></h3>
+          <div class="fblist" id="fbList"></div>
+        </div>
+      </section>
+
+
+    </div>
+
+
+    <!-- ABOUT PAGE (#about) - opens only when ABOUT is pressed (purple ribbon: .about::before in style.css) -->
+    <div id="aboutView" class="view" hidden>
+      <section class="about grid" id="about">
+        <a class="crumb dark" href="#home" data-i="backHome">&larr; Back to home</a>
+        <h2><span data-i="aboutT">ABOUT</span><b><i>HER</i>izon</b></h2>
+        <p data-i="aboutP1">HERizon is a space that celebrates women across science, leadership, the arts, and technology. Each field page introduces the women shaping it and the numbers behind their work.</p>
+        <p data-i="aboutP2"></p>
+        <p data-i="aboutP3"></p>
+        <p data-i="aboutP4"></p>
+        <p data-i="aboutP5"></p>
+        <p data-i="aboutP6"></p>
+        <p data-i="aboutP7"></p>
+        <p data-i="aboutP8"></p>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         CONTACT PAGE   (#contact)  - opens only when CONTACT is pressed
+         ===================================================== -->
+    <div id="contactView" class="view" hidden>
+      
+      <section class="contact game grid" id="contact">
+        <a class="crumb dark" href="#home" data-i="backHome">&larr; Back to home</a>
+        <h2 data-i="contactT">CONTACT US</h2>
+        <p data-i="contactP">Questions, ideas, or a story to share? Email us at:</p>
+        <a class="mail" id="mailLink" href="mailto:herizonsupportcontact@gmail.com">herizonsupportcontact@gmail.com</a>
+        <div class="mailbtns">
+          <a class="btn" href="mailto:herizonsupportcontact@gmail.com" data-i="sendMail">SEND AN EMAIL</a>
+          <button class="btn ghostbtn" id="copyMail" type="button" data-i="copy">COPY EMAIL</button>
+        </div>
+        <p id="copyMsg" role="status"></p>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         PAGE 3: FIELD PAGE   (#science, #leadership, #arts, #technology)
+         The same layout is filled with the data of the chosen field.
+         ===================================================== -->
+    <div id="fieldView" class="view" hidden>
+      <section class="field" id="field">
+        <div class="big" id="bigAv"></div>
+        <div>
+          <a class="crumb" href="#her" data-i="back">&larr; Back to HER IN...</a>
+          <h2 id="fieldName"></h2>
+          <p id="fieldIntro"></p>
+        </div>
+      </section>
+
+
+      <section class="info grid" id="info">
+        <div class="stat">
+          <div>
+            <h3 id="infoH"></h3>
+            <p id="infoP"></p>
+            <small id="infoSrc"></small>
+          </div>
+          <div class="pie" id="pie" role="img"></div>
+        </div>
+        <h3 class="pull" id="pullQ"></h3>
+        <p class="longtext" id="bodyP"></p>
+      </section>
+
+
+      <section class="others grid" id="others">
+        <h2 data-i="others">Explore other fields</h2>
+        <div class="chips" id="otherFields"></div>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         GAME 1: JIGSAW PUZZLE   (#jigsaw)
+         Left: 3x3 board.  Right: the finished picture to copy.
+         ===================================================== -->
+    <div id="jigsawView" class="view" hidden>
+      <section class="game grid">
+        <a class="crumb dark" href="#home" data-i="backHome">&larr; Back to home</a>
+        <h2 id="pzTitle">JIGSAW PUZZLE</h2>
+        <p class="help" id="pzHelp"></p>
+
+
+        <div class="pzwrap">
+          <div class="pzleft">
+            <div class="board" id="board" role="group"></div>
+            <div class="pzbar">
+              <button class="btn" id="pzNext" type="button">NEXT</button>
+              <button class="btn ghostbtn" id="pzShuffle" type="button">SHUFFLE</button>
+            </div>
+            <p class="status" id="pzStatus" role="status"></p>
+          </div>
+
+
+          <aside class="pzright">
+            <div class="ref" id="pzRef" role="img"></div>
+            <p class="cap" id="pzCap"></p>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         GAME 2: SHARE YOUR STORY / DIGITAL FREEDOM WALL   (#story)
+         ===================================================== -->
+    <div id="storyView" class="view" hidden>
+      <section class="game grid">
+        <a class="crumb dark" href="#home" data-i="backHome">&larr; Back to home</a>
+        <h2 id="stTitle">SHARE YOUR STORY</h2>
+        <p class="sub" id="stSub">Digital Freedom Wall</p>
+        <p class="help" id="stHelp"></p>
+
+
+        <!-- The form: type of post, (nominee), name, message -->
+        <form class="wallform" id="wallForm">
+          <label><span id="lblType"></span>
+            <select id="wType">
+              <option value="story"></option>
+              <option value="nominate"></option>
+              <option value="note"></option>
+            </select>
+          </label>
+
+
+          <div id="nomRow" hidden>
+            <label><span id="lblNom"></span><input id="wNominee" maxlength="60"></label>
+            <label><span id="lblNomField"></span><select id="wField"></select></label>
+          </div>
+
+
+          <label><span id="lblName"></span><input id="wName" maxlength="40"></label>
+          <label><span id="lblMsg"></span><textarea id="wMsg" rows="4" maxlength="500" required></textarea></label>
+
+
+          <button class="btn" id="wPost" type="submit"></button>
+          <p class="status" id="wStatus" role="status"></p>
+        </form>
+
+
+        <!-- Filter chips + the wall of posts -->
+        <div class="chips" id="wallFilter"></div>
+        <div class="wall" id="wall"></div>
+        <p class="note" id="wallNote"></p>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         GAME 3: BIAS BUSTER   (#buster)
+         Swipe LEFT = Myth, swipe RIGHT = Fact. 60 seconds + score.
+         ===================================================== -->
+    <div id="busterView" class="view" hidden>
+      <section class="game grid">
+        <a class="crumb dark" href="#home" data-i="backHome">&larr; Back to home</a>
+        <h2 id="bbTitle">BIAS BUSTER</h2>
+        <p class="help" id="bbHelp"></p>
+
+
+        <div class="bb">
+          <!-- intro screen -->
+          <div id="bbIntro"><button class="btn" id="bbStart" type="button"></button></div>
+
+
+          <!-- playing screen -->
+          <div id="bbPlay" hidden>
+            <div class="bbhud"><span id="bbTime"></span><span id="bbScore"></span></div>
+            <div class="bbtimer"><i id="bbBar"></i></div>
+            <div class="bbstack" id="bbStack"></div>
+            <div class="bbbtns">
+              <button type="button" id="bbMythBtn"></button>
+              <button type="button" id="bbFactBtn"></button>
+            </div>
+            <p class="status" id="bbFeed" role="status"></p>
+          </div>
+
+
+          <!-- result screen -->
+          <div id="bbEnd" hidden></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER  (with the FEEDBACK button that opens the star rating)
+       ===================================================== -->
+  <footer>
+    <div>
+      <strong data-i="explore">Explore HERizon</strong>
+      <button class="fblink" id="fbOpen" type="button" data-i="feedback">Feedback</button>
+      <p data-i="rights">© 2026 HERizon. All Rights Reserved.</p>
+    </div>
+
+
+    <p class="flogo"><b>HER</b>izon</p>
+  </footer>
+
+
+  <!-- =====================================================
+       FEEDBACK POP-UP (star rating: very unsatisfied ... very satisfied)
+       ===================================================== -->
+  <div class="modal" id="fbModal" hidden>
+    <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+      <button class="x" id="fbClose" type="button" aria-label="Close">&times;</button>
+      <h3 id="fbTitle"></h3>
+      <div class="stars" id="stars" role="radiogroup"></div>
+      <p class="fblabel" id="fbLabel"></p>
+      <textarea id="fbText" rows="3" maxlength="400"></textarea>
+      <button class="btn" id="fbSend" type="button"></button>
+      <p class="status" id="fbMsg" role="status"></p>
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
